@@ -15,15 +15,19 @@ class PrescriptionMedicine extends Model
 
     protected $fillable = [
         'prescription_id',
-        'medicine_id',
         'group_id',
-        'dosage_mg',
+        'medicine_id',
+
+        // Overridable fields copied from the Medicine model
+        'name',
+        'substance',
         'form',
         'route_of_administration',
+        'dosage_mg',
         'frequency',
         'duration',
         'quantity',
-        'more_info'
+        'more_info',
     ];
 
     public function prescription()
@@ -38,6 +42,6 @@ class PrescriptionMedicine extends Model
 
     public function group()
     {
-        return $this->belongsTo(PrescriptionMedicineGroup::class);
+        return $this->belongsTo(PrescriptionMedicineGroup::class, 'group_id'); //changed
     }
 }

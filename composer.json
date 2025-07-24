@@ -12,6 +12,7 @@
         "laravel/framework": "^12.0",
         "laravel/sanctum": "*",
         "laravel/scout": "^10.16",
+        "laravel/socialite": "^5.21",
         "laravel/tinker": "^2.10.1",
         "meilisearch/meilisearch-php": "^1.15",
         "tightenco/ziggy": "^2.4"

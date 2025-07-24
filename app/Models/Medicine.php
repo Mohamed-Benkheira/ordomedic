@@ -12,7 +12,21 @@ class Medicine extends Model
 {
     use HasFactory, Searchable;
 
-    protected $fillable = ['name'];
+    protected $fillable = [
+        'name',
+        'substance',
+        'form',
+        'route',
+        'dosage',
+        'packaging',
+        'marketing_status',
+        'authorization_status',
+        'manufacturer',
+        'country_of_origin',
+        'is_user_created',
+        'created_by',
+        'is_verified',
+    ];
 
     public function prescriptionMedicine()
     {

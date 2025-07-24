@@ -54,32 +54,69 @@ class PrescriptionResource extends Resource
                                 Forms\Components\Repeater::make('medicines')
                                     ->relationship()
                                     ->schema([
+                                        // medicine_id
                                         Forms\Components\Select::make('medicine_id')
                                             ->label('Medicine')
-                                            ->options(Medicine::query()->pluck('name', 'id'))
                                             ->searchable()
-                                            ->required()
+                                            ->options([]) // Don't preload options
+                                            ->getSearchResultsUsing(function (string $query) {
+                                                return Medicine::query()
+                                                    ->where('name', 'like', "%{$query}%")
+                                                    ->orWhere('substance', 'like', "%{$query}%")
+                                                    ->orWhere('packaging', 'like', "%{$query}%") // ✅ Now searchable by packaging too
+                                                    ->limit(20)
+                                                    ->get()
+                                                    ->mapWithKeys(fn($medicine) => [
+                                                        $medicine->id => implode(' - ', array_filter([
+                                                            $medicine->name,
+                                                            $medicine->dosage,
+                                                            $medicine->form,
+                                                        ]))
+                                                    ]);
+                                            })
+                                            ->getOptionLabelUsing(function ($value) {
+                                                return Medicine::find($value)?->name ?? 'Unknown';
+                                            })
+                                            ->reactive() // Optional: ensures immediate label update
+
+                                            ->createOptionForm([
+                                                Forms\Components\TextInput::make('name')->required(),
+                                                Forms\Components\TextInput::make('substance')->label('Substance'),
+                                                Forms\Components\TextInput::make('form')->label('Form'),
+                                                Forms\Components\TextInput::make('dosage')->label('Dosage'),
+                                                Forms\Components\TextInput::make('packaging')->label('Packaging'),
+                                                Forms\Components\TextInput::make('manufacturer')->label('Manufacturer'),
+                                                Forms\Components\TextInput::make('country_of_origin')->label('Country of Origin'),
+                                            ])
+                                            ->createOptionUsing(function (array $data) {
+                                                $data['is_user_created'] = true;
+                                                return Medicine::create($data)->id;
+                                            })
                                             ->live()
                                             ->afterStateUpdated(function ($state, Forms\Set $set) {
                                                 $medicine = Medicine::find($state);
-                                                if ($medicine) {
-                                                    $set('name', $medicine->name);
-                                                }
+                                                if (!$medicine)
+                                                    return;
+                                                // Pre-fill defaults from medicine
+                                                $set('name', $medicine->name);
+                                                $set('substance', $medicine->substance);
+                                                $set('form', $medicine->form);
+                                                $set('dosage_mg', $medicine->dosage);
+                                                $set('packaging', $medicine->packaging);
+                                                $set('route_of_administration', null);
+                                                $set('frequency', null);
+                                                $set('duration', null);
+                                                $set('quantity', null);
                                             }),
+
+                                        // Fields copied from medicine (editable)
                                         Forms\Components\Hidden::make('name'),
-                                        Forms\Components\TextInput::make('dosage_mg')
-                                            ->label('Dosage (mg)')
-                                            ->required(),
-                                        Forms\Components\Select::make('form')
-                                            ->options([
-                                                'Tablet' => 'Tablet',
-                                                'Capsule' => 'Capsule',
-                                                'Syrup' => 'Syrup',
-                                                'Injection' => 'Injection',
-                                                'Suppository' => 'Suppository',
-                                                'Drops' => 'Drops',
-                                            ])
-                                            ->required(),
+                                        Forms\Components\TextInput::make('substance')->label('Substance')->placeholder('Optional')->hintColor('gray'),
+                                        Forms\Components\TextInput::make('form')->label('Form')->placeholder('Optional')->hintColor('gray'),
+                                        Forms\Components\TextInput::make('dosage_mg')->label('Dosage (mg)')->placeholder('Optional'),
+                                        Forms\Components\TextInput::make('packaging')->label('Packaging')->placeholder('Optional')->hintColor('gray'),
+
+                                        // Patient-specific
                                         Forms\Components\Select::make('route_of_administration')
                                             ->options([
                                                 'Oral' => 'Oral',
@@ -91,31 +128,34 @@ class PrescriptionResource extends Resource
                                                 'Rectal' => 'Rectal',
                                                 'Sublingual' => 'Sublingual',
                                             ])
-                                            ->required(),
-                                        Forms\Components\TextInput::make('frequency')
-                                            ->required()
-                                            ->placeholder('e.g., Twice daily'),
-                                        Forms\Components\TextInput::make('duration')
-                                            ->required()
-                                            ->placeholder('e.g., 7 days'),
-                                        Forms\Components\TextInput::make('quantity')
-                                            ->required()
-                                            ->numeric(),
-                                        Forms\Components\Textarea::make('more_info')
-                                            ->label('Additional Instructions')
-                                            ->columnSpanFull(),
+                                            ->placeholder('Optional'),
+                                        Forms\Components\TextInput::make('frequency')->placeholder('e.g., Twice daily'),
+                                        Forms\Components\TextInput::make('duration')->placeholder('e.g., 7 days'),
+                                        Forms\Components\TextInput::make('quantity')->numeric()->placeholder('Number of units'),
+                                        Forms\Components\Textarea::make('more_info')->label('Additional Instructions')->columnSpanFull(),
                                     ])
-                                    ->columns(3)
-                                    ->itemLabel(fn(array $state): ?string =>
-                                        $state['name'] ?? Medicine::find($state['medicine_id'])?->name ?? 'New Medicine')
+                                    ->columns(2)
+                                    ->itemLabel(
+                                        fn(array $state): ?string =>
+                                        $state['name'] ?? Medicine::find($state['medicine_id'])?->name ?? 'New Medicine'
+                                    )
                                     ->collapsible()
                                     ->collapsed()
                                     ->cloneable()
-                                    ->addActionLabel('Add Medicine to Group'),
+                                    ->addActionLabel('Add Medicine to Group')
+
                             ])
                             ->columns(1)
-                            ->itemLabel(fn(array $state): ?string =>
-                                $state['note'] ? 'Group: ' . Str::limit($state['note'], 30) : 'Medicine Group')
+                            ->itemLabel(function (array $state): ?string {
+                                $names = collect($state['medicines'] ?? [])
+                                    ->pluck('name')
+                                    ->filter()
+                                    ->implode(', ');
+
+
+
+                                return $names ?: 'Medicine Group';
+                            })
                             ->collapsible()
                             ->collapsed()
                             ->cloneable()

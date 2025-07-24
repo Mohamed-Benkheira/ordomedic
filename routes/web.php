@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\PrescriptionController;
+use App\Http\Controllers\SocialAuthController;
 
 
 Route::get('/', function () {
@@ -16,6 +17,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/dashboard/prescription/{prescription}', [DashboardController::class, 'show'])->name('prescription.show');
 });
+
+// social authentication
+Route::get('/auth/{provider}', [SocialAuthController::class, 'redirect']);
+Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback']);
 
 
 

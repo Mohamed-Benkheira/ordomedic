@@ -96,7 +96,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     </Button>
                 </div>
 
-                <div className="text-center text-sm text-muted-foreground">
+                <div className="mt-4 text-center text-sm text-muted-foreground">
                     Don't have an account?{' '}
                     <TextLink href={route('register')} tabIndex={5}>
                         Sign up
@@ -104,7 +104,23 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 </div>
             </form>
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
+            {/* ✅ Social Login Buttons OUTSIDE the form */}
+            <div className="mt-6 flex flex-col gap-2">
+                <a href="/auth/google">
+                    <Button type="button" variant="outline" className="w-full">
+                        <img src="/images/brand-logos/google-logo.png" alt="Google" className="mr-2 h-4 w-4" />
+                        Continue with Google
+                    </Button>
+                </a>
+                <a href="/auth/facebook">
+                    <Button type="button" variant="outline" className="w-full">
+                        <img src="/images/brand-logos/facebook-logo.png" alt="Facebook" className="mr-2 h-4 w-4" />
+                        Continue with Facebook
+                    </Button>
+                </a>
+            </div>
+
+            {status && <div className="mt-4 text-center text-sm font-medium text-green-600">{status}</div>}
         </AuthLayout>
     );
 }
