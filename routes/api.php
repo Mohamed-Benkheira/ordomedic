@@ -11,5 +11,5 @@ Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
 });
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    Route::get('/dashboard/search', [SearchController::class, 'index']); // This will be accessible at /api/search
+    Route::get('/dashboard/search', [SearchController::class, 'search']); // This will be accessible at /api/search
 });

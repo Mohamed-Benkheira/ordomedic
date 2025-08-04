@@ -40,31 +40,31 @@ const Header = () => {
         router.post('/logout');
     };
 
-    const dashboardUrl = user?.role === 'admin' ? '/admin' : '/dashboard';
+    const dashboardUrl = '/dashboard';
 
     return (
-        <div className="sticky top-0 z-50 px-4 pt-8">
-            <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3 md:px-8">
+        <div className="top-0 z-50 px-4 pt-4">
+            <header className="mx-auto flex w-full max-w-7xl items-center justify-between rounded-full px-6 py-3 md:px-8">
                 <div className="p-3">
                     <Logo />
                 </div>
 
                 <button
-                    className="rounded-2xl p-3 text-muted-foreground hover:text-foreground md:hidden"
+                    className="rounded-2xl rounded-full p-3 text-muted-foreground hover:text-foreground md:hidden"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 >
                     {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
 
                 <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center md:flex">
-                    <div className="rounded-full border border-border bg-background/80 px-1 py-1 shadow-lg backdrop-blur-md">
+                    <div className="border border-border bg-background/80 px-1 py-1 shadow-lg backdrop-blur-md">
                         <ToggleGroup type="single" value={activePage} onValueChange={(value) => value && setActivePage(value)}>
                             {['features', 'dashboard', 'pricing'].map((page) => (
                                 <ToggleGroupItem
                                     key={page}
                                     value={page}
                                     className={cn(
-                                        'relative rounded-full px-4 py-2 transition-colors',
+                                        'relative px-4 py-2 transition-colors',
                                         activePage === page
                                             ? 'bg-accent text-accent-foreground'
                                             : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -89,7 +89,7 @@ const Header = () => {
                                     key={page}
                                     href={`#${page}`}
                                     className={cn(
-                                        'rounded-md px-3 py-2 text-sm transition-colors',
+                                        'px-3 py-2 text-sm transition-colors',
                                         activePage === page
                                             ? 'bg-accent text-accent-foreground'
                                             : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -121,13 +121,13 @@ const Header = () => {
                                     <>
                                         <a
                                             href={dashboardUrl}
-                                            className="block w-full rounded-md bg-muted px-4 py-2 text-center text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground"
+                                            className="block w-full bg-muted px-4 py-2 text-center text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground"
                                         >
                                             Go to Dashboard
                                         </a>
                                         <button
                                             onClick={handleLogout}
-                                            className="block w-full rounded-md bg-destructive/10 px-4 py-2 text-center text-sm font-medium text-destructive transition hover:bg-destructive hover:text-white"
+                                            className="block w-full bg-destructive/10 px-4 py-2 text-center text-sm font-medium text-destructive transition hover:bg-destructive hover:text-white"
                                         >
                                             Log out
                                         </button>
@@ -135,7 +135,7 @@ const Header = () => {
                                 ) : (
                                     <a
                                         href="/login"
-                                        className="block w-full rounded-md bg-muted px-4 py-2 text-center text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground"
+                                        className="block w-full bg-muted px-4 py-2 text-center text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground"
                                     >
                                         Log in
                                     </a>
@@ -146,7 +146,7 @@ const Header = () => {
                 )}
 
                 <div className="hidden items-center gap-4 md:flex">
-                    <div className="flex items-center gap-2 rounded-full px-3 py-2">
+                    <div className="flex items-center gap-2 px-3 py-2">
                         <Moon size={18} className={`${isDarkMode ? 'text-primary' : 'text-muted-foreground'}`} />
                         <Switch
                             checked={!isDarkMode}

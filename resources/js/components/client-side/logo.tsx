@@ -1,8 +1,18 @@
 const Logo = () => {
     return (
-        <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-                <div className="h-4 w-4 rounded-sm bg-primary-foreground"></div>
+        <div className="flex items-center gap-3">
+            {/* Medical Logo - Heartbeat + Heart */}
+            <div className="">
+                <img
+                    src="/images/brand-logos/logo.png"
+                    alt=""
+                    className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary shadow-lg"
+                />
+            </div>
+            {/* Brand Name */}
+            <div className="flex flex-col">
+                <span className="text-xl font-bold tracking-tight text-foreground">Ordomedic</span>
+                <span className="-mt-1 text-xs text-muted-foreground">ordonnonse medical</span>
             </div>
         </div>
     );

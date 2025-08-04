@@ -14,6 +14,14 @@ export interface NavGroup {
     title: string;
     items: NavItem[];
 }
+export interface SearchResult {
+    id: number | string; // Unique ID for the item, could be composite
+    type: 'Prescription' | 'Medicine'; // Type of the result
+    title: string; // Main display title (e.g., Prescription illness, Medicine name)
+    description?: string; // Optional subtitle/description (e.g., Prescription category, Medicine substance)
+    link: string; // The URL to navigate to
+    prescription_title?: string; // For Medicine results: the title of the parent prescription
+}
 
 export interface NavItem {
     title: string;
@@ -30,27 +38,43 @@ export interface SharedData {
     sidebarOpen: boolean;
     [key: string]: unknown;
 }
-
-export interface User {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown; // This allows for additional properties...
-}
-
 export interface Medicine {
     id: number;
-    name: string;
+    name?: string;
+    substance?: string;
+    form?: string;
+    route?: string;
+    dosage?: string;
+    packaging?: string;
+    manufacturer?: string;
+    country_of_origin?: string;
+    is_user_created?: boolean;
+    created_by?: number;
+    is_verified?: boolean;
+    created_at?: string;
+    updated_at?: string;
+}
+
+export interface PrescriptionMedicine {
+    id: number;
+    medicine_id: number;
+    name?: string;
+    substance?: string;
+    form?: string;
+    dosage?: string;
+    packaging?: string;
+    route?: string;
+    frequency?: string;
+    duration?: string;
+    quantity?: string;
+    more_info?: string;
+    medicine: Medicine; // This is the actual related medicine info
 }
 
 export interface MedicineGroup {
     id: number;
     note?: string;
-    medicines: Medicine[];
+    medicines: PrescriptionMedicine[]; // This is the pivot model instances
 }
 
 export interface Prescription {
@@ -58,26 +82,16 @@ export interface Prescription {
     illness: string;
     category: string;
     more_info?: string;
-    medicineGroups: {
-        id: number;
-        note?: string;
-        medicines: {
-            id: number;
-            dosage_mg?: string;
-            form?: string;
-            frequency?: string;
-            duration?: string;
-            quantity?: string;
-            route_of_administration?: string;
-            more_info?: string;
-            medicine: Medicine;
-        }[];
-    }[];
+    user_id?: number;
+    created_at?: string;
+    updated_at?: string;
+    medicineGroups: MedicineGroup[];
 }
+
 export type User = {
     id: number;
     name: string;
-    user_name: string;
+    user_name?: string;
     email: string;
     role: 'admin' | 'client';
     email_verified_at: string | null;

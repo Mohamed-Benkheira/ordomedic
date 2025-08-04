@@ -34,7 +34,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href="/dashboard" prefetch>
+                            <Link href="/" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -42,7 +42,7 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <ScrollArea className="h-[80%] rounded-md border">
+            <ScrollArea className="h-[80%] rounded-md">
                 <SidebarContent>
                     {/* Always check if it's an array before mapping */}
                     {Array.isArray(navGroups) &&
@@ -53,9 +53,17 @@ export function AppSidebar() {
                                     {group.items.map((item) => (
                                         <SidebarMenuItem key={item.title}>
                                             <SidebarMenuButton asChild isActive={page.url === item.href} tooltip={{ children: item.title }}>
-                                                <Link href={item.href} prefetch preserveState preserveScroll>
-                                                    <Pill className="h-4 w-4" />
-                                                    <span>{item.title}</span>
+                                                <Link
+                                                    href={item.href}
+                                                    prefetch
+                                                    preserveState
+                                                    preserveScroll
+                                                    className="flex w-full items-center gap-2 overflow-hidden"
+                                                >
+                                                    <Pill className="h-4 w-4 shrink-0" />
+                                                    <span className="block max-w-[160px] truncate overflow-hidden whitespace-nowrap">
+                                                        {item.title}
+                                                    </span>
                                                 </Link>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Laravel\Scout\Searchable;
 
 
 class PrescriptionMedicine extends Model
@@ -22,8 +23,9 @@ class PrescriptionMedicine extends Model
         'name',
         'substance',
         'form',
-        'route_of_administration',
-        'dosage_mg',
+        'packaging',
+        'route',
+        'dosage',
         'frequency',
         'duration',
         'quantity',
@@ -44,4 +46,8 @@ class PrescriptionMedicine extends Model
     {
         return $this->belongsTo(PrescriptionMedicineGroup::class, 'group_id'); //changed
     }
+
+
+
+
 }

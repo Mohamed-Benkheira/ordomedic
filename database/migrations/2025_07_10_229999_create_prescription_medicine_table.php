@@ -19,8 +19,9 @@ return new class extends Migration {
             $table->string('name')->nullable(); // brand name
             $table->string('substance')->nullable(); // active substance
             $table->string('form')->nullable();
-            $table->string('route_of_administration')->nullable();
-            $table->text('dosage_mg')->nullable();
+            $table->string('route')->nullable();
+            $table->text('dosage')->nullable();
+            $table->text('packaging')->nullable();
             $table->string('frequency')->nullable();
             $table->string('duration')->nullable();
             $table->string('quantity')->nullable();

@@ -2,54 +2,59 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Prescription;
-use App\Models\Medicine;
-use App\Models\PrescriptionMedicine;
 use App\Models\PrescriptionMedicineGroup;
+use App\Models\PrescriptionMedicine;
+use App\Models\Medicine;
+use App\Models\User;
 
 class PrescriptionSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Create 20 medicines globally
-        $medicines = Medicine::factory()->count(20)->create();
+        // Ensure there's at least one user
+        $user = User::first() ?? User::factory()->create([
+            'name' => 'Seeder Doctor',
+            'email' => 'seeder@doctor.com',
+        ]);
 
-        // Create 5 prescriptions
-        Prescription::factory()
-            ->count(20)
-            ->create()
-            ->each(function ($prescription) use ($medicines) {
-                // For each prescription, create 2-4 medicine groups
-                $groups = PrescriptionMedicineGroup::factory()
-                    ->count(rand(2, 4))
-                    ->create(['prescription_id' => $prescription->id]);
+        // Create a prescription
+        $prescription = Prescription::create([
+            'illness' => 'Type 2 Diabetes',
+            'category' => 'Chronic',
+            'more_info' => 'Patient should monitor blood sugar regularly',
+            'user_id' => $user->id,
+        ]);
 
-                foreach ($groups as $group) {
-                    // For each group, attach 1–3 medicines
-                    $groupMeds = $medicines->random(rand(1, 3));
+        // Create a group under that prescription
+        $group = PrescriptionMedicineGroup::create([
+            'prescription_id' => $prescription->id,
+            'note' => 'Morning Medication Group',
+        ]);
 
-                    foreach ($groupMeds as $medicine) {
-                        PrescriptionMedicine::create([
-                            'prescription_id' => $prescription->id,
-                            'group_id' => $group->id,
-                            'medicine_id' => $medicine->id,
+        // Fetch 3 existing medicines
+        $medicines = Medicine::inRandomOrder()->take(3)->get();
 
-                            'dosage_mg' => fake()->randomElement(['250mg', '500mg']),
-                            'form' => fake()->randomElement(['Tablet', 'Capsule']),
-                            'route_of_administration' => 'Oral',
-                            'frequency' => 'Twice a day',
-                            'duration' => '7 days',
-                            'quantity' => '14',
-                            'more_info' => fake()->optional()->sentence(),
-                        ]);
-                    }
-                }
-            });
+        // Create prescription_medicine entries
+        foreach ($medicines as $medicine) {
+            PrescriptionMedicine::create([
+                'prescription_id' => $prescription->id,
+                'group_id' => $group->id,
+                'medicine_id' => $medicine->id,
+                'name' => $medicine->name,
+                'substance' => $medicine->substance,
+                'form' => $medicine->form,
+                'dosage' => $medicine->dosage ?? '500mg',
+                'packaging' => $medicine->packaging ?? 'B/30',
+                'route' => 'Oral',
+                'frequency' => 'Twice daily',
+                'duration' => '14 days',
+                'quantity' => 10,
+                'more_info' => 'Take after meals',
+            ]);
+        }
+
+        $this->command->info('✅ Prescription with group and medicines seeded.');
     }
-
 }

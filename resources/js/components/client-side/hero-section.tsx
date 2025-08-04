@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import Dashboard from '@/pages/dashboard';
 import { Loader } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -66,7 +67,7 @@ const HeroSection = () => {
                 }`}
             >
                 <div className="cosmic-glow relative overflow-hidden rounded-xl border border-border bg-card shadow-lg backdrop-blur-sm">
-                    <img src="/dashboard-preview.png" alt="OrMedic Dashboard Preview" className="w-full object-cover" />
+                    <Dashboard />
                 </div>
             </div>
         </section>

@@ -9,4 +9,10 @@ use Filament\Resources\Pages\CreateRecord;
 class CreatePrescription extends CreateRecord
 {
     protected static string $resource = PrescriptionResource::class;
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        $data['user_id'] = auth()->id();
+
+        return $data;
+    }
 }

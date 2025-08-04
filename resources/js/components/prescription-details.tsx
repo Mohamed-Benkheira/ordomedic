@@ -63,11 +63,13 @@ export function PrescriptionDetail({ prescription }: PrescriptionDetailProps) {
                                                 <Separator className="flex-1" />
                                             </div>
                                         )}
-                                        <div className={largeFont ? 'text-lg leading-relaxed' : 'text-base leading-relaxed'}>
-                                            <span className="pr-1 font-semibold">{medicine.medicine.name}: </span>
-                                            {medicine.dosage_mg && <span> {medicine.dosage_mg}</span>}
+                                        <div className={largeFont ? 'text-lg leading-relaxed normal-case' : 'text-base leading-relaxed normal-case'}>
+                                            <span className="pr-1 font-semibold">{medicine.name}: </span>
+                                            {medicine.dosage && <span> {medicine.dosage}</span>}
+                                            {medicine.substance && <span> {medicine.substance}</span>}
+                                            {medicine.packaging && <span> {medicine.packaging}</span>}
                                             {medicine.form && <span> {medicine.form}</span>}
-                                            {medicine.route_of_administration && <span> {medicine.route_of_administration}</span>}
+                                            {medicine.route && <span> {medicine.route}</span>}
                                             {medicine.frequency && <span> {medicine.frequency}</span>}
                                             {medicine.duration && <span> - {medicine.duration}</span>}
                                             {medicine.quantity && <span> (Qty: {medicine.quantity})</span>}
